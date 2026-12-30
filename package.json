@@ -1,0 +1,18 @@
+{
+  "name": "fresh-pack",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Open today's pack of fresh GitHub repos. Collect the Legendary.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "pack": "node scripts/generate-pack.mjs",
+    "pack:sample": "node scripts/generate-pack.mjs --sample",
+    "test": "node --test",
+    "check": "node scripts/check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

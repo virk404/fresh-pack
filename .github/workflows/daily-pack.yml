@@ -1,0 +1,71 @@
+name: Daily pack
+
+# Generates today's pack at 00:10 UTC, commits it, and deploys Pages in the same run.
+# (Commits pushed with GITHUB_TOKEN do not trigger `on: push` workflows, so the deploy
+#  has to live here as well as in deploy-pages.yml.)
+
+on:
+  schedule:
+    - cron: '10 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Generate today's pack
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run pack
+
+      - name: Verify pack + tests
+        run: |
+          npm test
+          npm run check
+
+      - name: Commit pack data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/pack.json data/packs
+          if git diff --cached --quiet; then
+            echo "No pack changes to commit."
+          else
+            PACK_DATE=$(node -p "require('./data/pack.json').date")
+            git commit -m "Daily pack: ${PACK_DATE}"
+            git push
+          fi
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

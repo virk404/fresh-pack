@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fresh Pack — Five fresh GitHub repos. One Legendary.</title>
+  <meta name="description" content="Open today's pack of five brand-new GitHub repos that are already gaining stars fast. Collect cards, keep a daily streak, and share your best pull. No login, no tracking.">
+  <meta name="theme-color" content="#0b0e0c">
+  <meta property="og:title" content="Fresh Pack — Open today's pack of fresh GitHub repos">
+  <meta property="og:description" content="Five fresh repos. One Legendary. Collect cards, keep a streak, share your best pull.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://virk404.github.io/fresh-pack/">
+  <meta property="og:image" content="https://virk404.github.io/fresh-pack/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fresh Pack — Five fresh GitHub repos. One Legendary.">
+  <meta name="twitter:description" content="Open today's pack of fast-growing fresh GitHub repos. Collect cards, keep a streak, share your best pull.">
+  <meta name="twitter:image" content="https://virk404.github.io/fresh-pack/assets/og-image.png">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <!-- Inline icon sprite (no icon font, no CDN) -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-flame" viewBox="0 0 24 24">
+        <path d="M12 2.6c1.7 3.2 5.8 5.7 5.8 10.5a5.8 5.8 0 0 1-11.6 0c0-2.1.8-3.7 2-5.1.2 1.6 1 2.7 2 3.2C9.8 8 10.2 5.1 12 2.6Z"/>
+        <path d="M12 20.4a2.6 2.6 0 0 0 2.6-2.6c0-1.3-.8-2.2-2.6-4.2-1.8 2-2.6 2.9-2.6 4.2a2.6 2.6 0 0 0 2.6 2.6Z"/>
+      </symbol>
+      <symbol id="i-sound-on" viewBox="0 0 24 24">
+        <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>
+        <path d="M15.5 8.8a4.6 4.6 0 0 1 0 6.4M18.3 6.2a8.4 8.4 0 0 1 0 11.6"/>
+      </symbol>
+      <symbol id="i-sound-off" viewBox="0 0 24 24">
+        <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>
+        <path d="M16 9.5l5 5M21 9.5l-5 5"/>
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M4.5 12h15M13.5 6l6 6-6 6"/>
+      </symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+        <path d="M7 17 17 7M8.5 7H17v8.5"/>
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18"/>
+      </symbol>
+      <symbol id="i-gem" viewBox="0 0 24 24">
+        <path d="M7 4h10l4 5-9 11L3 9z"/>
+        <path d="M3 9h18M9.5 4 8 9l4 11 4-11-1.5-5"/>
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M12 1.8c.9 5.6 4 8.7 9.6 9.6-5.6.9-8.7 4-9.6 9.6-.9-5.6-4-8.7-9.6-9.6 5.6-.9 8.7-4 9.6-9.6Z"/>
+      </symbol>
+      <symbol id="i-share" viewBox="0 0 24 24">
+        <path d="M12 15V4M8 8l4-4 4 4"/>
+        <path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 4v11M8 11l4 4 4-4"/>
+        <path d="M5 19h14"/>
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="11" height="12" rx="2"/>
+        <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M4.5 12.5 10 18 19.5 6.5"/>
+      </symbol>
+      <symbol id="i-replay" viewBox="0 0 24 24">
+        <path d="M4.2 12a7.8 7.8 0 1 0 2.5-5.7"/>
+        <path d="M4 4.2v4.6h4.6"/>
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4L2.8 9.5l6.4-.9L12 2.8z"/>
+      </symbol>
+      <symbol id="i-fork" viewBox="0 0 24 24">
+        <circle cx="6" cy="5" r="2.2"/><circle cx="18" cy="5" r="2.2"/><circle cx="12" cy="19" r="2.2"/>
+        <path d="M6 7.2v2.3a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7.2M12 12.5v4.3"/>
+      </symbol>
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path d="M14 4h6v6M20 4l-9 9"/>
+        <path d="M18 13.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4.5"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="bg" aria-hidden="true"><div class="bg__dots"></div><div class="bg__grain"></div></div>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#today" id="brandLink" aria-label="Fresh Pack — today's pack">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" focusable="false">
+          <rect x="1" y="1" width="38" height="38" rx="11" fill="#d7ff3f"/>
+          <path d="M11.5 8h17l-1.8 3.6 1.8 2.9V30a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V14.5l1.8-2.9L11.5 8Z" fill="#0b0e0c"/>
+          <path d="M14.5 14h11v2.2h-11zM14.5 18.2h7.5v2.2h-7.5zM14.5 22.4h9.5v2.2h-9.5z" fill="#d7ff3f"/>
+          <path d="M26 21.8l1.2 2.5 2.8.3-2.1 1.8.6 2.8-2.5-1.4-2.5 1.4.6-2.8-2.1-1.8 2.8-.3z" fill="#ff5a1f"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">Fresh Pack</span>
+        <span class="brand__sub">daily repo drop</span>
+      </span>
+    </a>
+
+    <nav class="tabs" aria-label="Primary">
+      <button class="tab is-active" type="button" data-view="today" aria-current="page">Today</button>
+      <button class="tab" type="button" data-view="binder">Binder <span class="tab__count" id="tabBinderCount">0</span></button>
+    </nav>
+
+    <div class="topbar__side">
+      <div class="streak" id="headerStreak" title="Consecutive days with an opened pack">
+        <span class="streak__icon" aria-hidden="true"><svg class="icon"><use href="#i-flame"/></svg></span>
+        <span class="streak__text"><b id="headerStreakCount">0</b><span class="streak__label">day streak</span></span>
+      </div>
+      <button class="icon-btn" id="soundToggle" type="button" aria-pressed="false" aria-label="Mute sound">
+        <svg class="icon icon--sound-on"><use href="#i-sound-on"/></svg>
+        <svg class="icon icon--sound-off"><use href="#i-sound-off"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ───────────────────────── TODAY ───────────────────────── -->
+    <section class="view" id="view-today" data-view="today" aria-labelledby="todayTitle">
+      <p class="sample-note" id="sampleNote" hidden>
+        <span class="sample-note__tag">Sample</span>
+        <span id="sampleNoteText">Previewing the bundled sample pack.</span>
+        <a href="./" id="sampleLiveLink">Load live pack</a>
+      </p>
+
+      <div class="hero" id="hero">
+        <div class="hero__copy">
+          <p class="kicker" id="packKicker"><span class="kicker__pulse" aria-hidden="true"></span><span id="packKickerText">Daily drop · Dec 30</span></p>
+          <h1 class="hero__title" id="todayTitle">Open today's pack.<br><em id="heroAccent">Fresh repos. One Legendary.</em></h1>
+          <p class="hero__lede" id="heroLede">Five brand-new GitHub repos that are already stacking stars fast. Rip the pack, keep the best card, and come back tomorrow for five more.</p>
+          <div class="hero__cta">
+            <button class="btn btn--primary btn--xl" id="heroOpenBtn" type="button">
+              <span id="heroOpenLabel">Tear open today's pack</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </button>
+            <button class="btn btn--ghost" id="heroHowBtn" type="button">How it works</button>
+          </div>
+          <dl class="hero__meta">
+            <div class="hero__meta-item">
+              <dt id="countdownLabel">Next pack in</dt>
+              <dd id="countdown">--:--:--</dd>
+            </div>
+            <div class="hero__meta-item">
+              <dt>Your streak</dt>
+              <dd id="heroStreak">0 days</dd>
+            </div>
+            <div class="hero__meta-item">
+              <dt>Every pack</dt>
+              <dd>5 cards · 1 Legendary</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="hero__art" id="heroArt"></div>
+      </div>
+
+      <section class="result" id="todayResult" aria-labelledby="resultTitle" hidden></section>
+
+      <section class="rarity" id="howRarity" aria-labelledby="rarityTitle">
+        <header class="rarity__head">
+          <p class="kicker"><span class="kicker__pulse" aria-hidden="true"></span>How rarity works</p>
+          <h2 class="section-title" id="rarityTitle">Four tiers. <em>One chase card.</em></h2>
+          <p class="rarity__lede">Rarity is decided by star velocity — stars per day since the repo was created, with a 6-hour floor so a brand-new repo can't sprint away with it. The fastest repo in every pack is the single gold Legendary.</p>
+        </header>
+        <div class="rarity__grid">
+          <article class="tier tier--common">
+            <div class="tier__visual"><span class="tier__badge">Common</span><span class="tier__vel">under 75★/day</span></div>
+            <h3>Solid finds</h3>
+            <p>Fresh repos with steady early traction. Matte steel frame, no foil — every collection starts here.</p>
+          </article>
+          <article class="tier tier--rare">
+            <div class="tier__visual"><span class="tier__badge">Rare</span><span class="tier__vel">75+★/day</span></div>
+            <h3>Heating up</h3>
+            <p>Electric blue frame with a cold foil sheen. These repos are clearly finding their people.</p>
+          </article>
+          <article class="tier tier--epic">
+            <div class="tier__visual"><span class="tier__badge">Epic</span><span class="tier__vel">300+★/day</span></div>
+            <h3>Blowing up</h3>
+            <p>Iridescent holo foil that shifts as you tilt the card. A proper pull — there's usually only one or two.</p>
+          </article>
+          <article class="tier tier--legendary">
+            <div class="tier__visual"><span class="tier__badge">Legendary</span><span class="tier__vel">the chase card</span></div>
+            <h3>Fastest of the day</h3>
+            <p>Always exactly one per pack: the fastest-growing repo, stamped <strong>Chase Card</strong> in gold. Pull it and share it.</p>
+          </article>
+        </div>
+        <div class="rarity__flow">
+          <div class="rarity__step"><span class="rarity__num">01</span><p><b>GitHub Action runs daily at 00:10 UTC.</b> It searches repos created in the last 72 hours, filters for real projects, and ranks them by star velocity.</p></div>
+          <div class="rarity__step"><span class="rarity__num">02</span><p><b>Five cards are picked and graded.</b> The fastest repo plus four contenders from deeper in the leaderboard, revealed slowest first so the chase card flips last.</p></div>
+          <div class="rarity__step"><span class="rarity__num">03</span><p><b>The pack is committed as static JSON.</b> No backend, no database, no login — the site reads <code>data/pack.json</code> and keeping your binder is just your browser's localStorage.</p></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ───────────────────────── BINDER ───────────────────────── -->
+    <section class="view" id="view-binder" data-view="binder" aria-labelledby="binderTitle" hidden>
+      <header class="binder-head">
+        <div class="binder-head__copy">
+          <p class="kicker"><span class="kicker__pulse" aria-hidden="true"></span>Your collection</p>
+          <h1 class="page-title" id="binderTitle">The Binder</h1>
+          <p class="binder-lede">Every card you pull is saved in this browser. Duplicate pulls stack up as ×2, ×3 — no clutter, no account.</p>
+        </div>
+        <dl class="binder-stats" id="binderStats"></dl>
+      </header>
+      <div class="binder-toolbar">
+        <div class="filters" id="binderFilters" role="group" aria-label="Filter cards by rarity"></div>
+        <p class="binder-showing" id="binderShowing" aria-live="polite"></p>
+      </div>
+      <div class="binder-grid" id="binderGrid"></div>
+      <div class="binder-empty" id="binderEmpty" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="site-foot__inner">
+      <p class="site-foot__brand">FRESH PACK <span>— five fresh GitHub repos, one Legendary, every day.</span></p>
+      <nav class="site-foot__links" aria-label="Footer">
+        <a href="https://github.com/virk404/fresh-pack" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a>
+        <button type="button" class="link-btn" id="footHowBtn">How rarity works</button>
+        <span>MIT · no login · no tracking</span>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ───────────────────────── PACK OPENING OVERLAY ───────────────────────── -->
+  <section class="opening" id="opening" role="dialog" aria-modal="true" aria-label="Opening today's pack" hidden>
+    <div class="opening__top">
+      <div class="opening__status"><span class="opening__dot" aria-hidden="true"></span><span id="openingStep">Pack opening</span></div>
+      <div class="opening__pips" id="openingPips" aria-hidden="true"></div>
+      <button class="icon-btn icon-btn--plain" id="openingClose" type="button" aria-label="Close and see my pull">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="stage" id="stage" data-phase="sealed">
+      <div class="stage__glow" aria-hidden="true"></div>
+      <div class="stage__pack" id="stagePack"></div>
+      <div class="stage__card" id="stageCard" hidden>
+        <div class="deck" id="deckBacks" aria-hidden="true">
+          <span class="deck__sheet deck__sheet--far"></span>
+          <span class="deck__sheet deck__sheet--mid"></span>
+        </div>
+        <button class="flip" id="flipCard" type="button" aria-label="Reveal card 1 of 5">
+          <span class="flip__inner">
+            <span class="flip__face flip__face--back" aria-hidden="true">
+              <span class="cardback">
+                <svg class="cardback__ring" viewBox="0 0 200 200" aria-hidden="true">
+                  <defs><path id="cb-ring-path" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs>
+                  <text><textPath href="#cb-ring-path" startOffset="0">FRESH PACK · DAILY DROP · FRESH PACK · DAILY DROP · </textPath></text>
+                </svg>
+                <span class="cardback__center"><span class="cardback__mark">FP</span><span class="cardback__tag">daily drop</span></span>
+                <span class="cardback__corner cardback__corner--tl"></span>
+                <span class="cardback__corner cardback__corner--tr"></span>
+                <span class="cardback__corner cardback__corner--bl"></span>
+                <span class="cardback__corner cardback__corner--br"></span>
+              </span>
+            </span>
+            <span class="flip__face flip__face--front" id="flipFront"></span>
+          </span>
+        </button>
+        <div class="stage__burst" id="stageBurst" aria-hidden="true"></div>
+      </div>
+      <div class="stage__actions" id="stageActions"></div>
+      <div class="stage__tray" id="stageTray" aria-hidden="true"></div>
+    </div>
+    <p class="sr-only" id="revealLive" aria-live="assertive"></p>
+  </section>
+
+  <!-- ───────────────────────── CARD DETAIL MODAL ───────────────────────── -->
+  <div class="modal" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle" hidden>
+    <div class="modal__scrim" data-close-modal></div>
+    <div class="modal__panel modal__panel--card">
+      <button class="icon-btn modal__close" type="button" data-close-modal aria-label="Close card details">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <div class="modal__card" id="cardModalCard"></div>
+      <div class="modal__info">
+        <p class="kicker" id="cardModalKicker">Legendary · chase card</p>
+        <h2 class="modal__title" id="cardModalTitle">owner/repo</h2>
+        <p class="modal__desc" id="cardModalDesc"></p>
+        <dl class="modal__facts" id="cardModalFacts"></dl>
+        <div class="modal__actions">
+          <a class="btn btn--primary" id="cardModalOpen" href="#" target="_blank" rel="noopener noreferrer">Open on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          <button class="btn btn--ghost" id="cardModalShare" type="button"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg> Share this card</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────── SHARE MODAL ───────────────────────── -->
+  <div class="modal" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle" hidden>
+    <div class="modal__scrim" data-close-modal></div>
+    <div class="modal__panel modal__panel--share">
+      <button class="icon-btn modal__close" type="button" data-close-modal aria-label="Close share card">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <p class="kicker">Share card</p>
+      <h2 class="modal__title" id="shareModalTitle">Your best pull, ready to post.</h2>
+      <div class="share-preview" id="sharePreview">
+        <span class="share-preview__loading" id="shareLoading">Rendering your card…</span>
+        <img id="shareImage" alt="Share card preview" hidden>
+      </div>
+      <div class="share-actions">
+        <button class="btn btn--primary" id="shareDownloadBtn" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download PNG</button>
+        <button class="btn btn--ghost" id="shareCopyBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> <span id="shareCopyLabel">Copy brag text</span></button>
+      </div>
+      <p class="share-hint">1200×630 PNG, rendered right here in your browser. Nothing is uploaded.</p>
+    </div>
+  </div>
+
+  <!-- Sealed pack artwork, cloned by app.js -->
+  <template id="tpl-pack">
+    <div class="pack">
+      <div class="pack__tear" data-pack-tear aria-hidden="true">
+        <span class="pack__crimp-lines"></span>
+        <span class="pack__tear-label">tear here <i>▸</i></span>
+      </div>
+      <div class="pack__body" aria-hidden="true">
+        <div class="pack__meta"><span>5 cards</span><span>1 legendary</span></div>
+        <div class="pack__title"><span class="pack__fresh">Fresh</span><span class="pack__pack">Pack</span></div>
+        <div class="pack__burst"><span>new<br>drop</span></div>
+        <div class="pack__strip"><span>GitHub's fastest new repos</span></div>
+        <div class="pack__row">
+          <span class="pack__date" data-pack-date>Dec 30</span>
+          <span class="pack__lot">LOT № <span data-pack-lot>1230</span></span>
+        </div>
+        <div class="pack__foot">
+          <span class="pack__barcode"></span>
+          <span class="pack__tiny">open today · github.com/virk404/fresh-pack</span>
+        </div>
+      </div>
+      <div class="pack__crimp pack__crimp--bottom" aria-hidden="true"></div>
+      <div class="pack__shine" aria-hidden="true"></div>
+    </div>
+  </template>
+
+  <canvas id="confetti" class="confetti" hidden aria-hidden="true"></canvas>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="devbar" id="devbar" hidden>
+    <span class="devbar__tag">DEV</span>
+    <span class="devbar__text" id="devbarText"></span>
+    <button type="button" id="devResetBtn">Reset demo</button>
+    <a href="?dev=1" id="devLiveLink">Live pack</a>
+    <a href="?dev=1&amp;pack=sample" id="devSampleLink">Sample pack</a>
+  </div>
+</body>
+</html>
